@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, My Fighter Plane</title>
+<style>
+:root {
+  color-scheme: light;
+  --pink: #ffcee8;
+  --lavender: #b58be8;
+  --cream: #fff0f8;
+  --deep: #4a1f57;
+  --shadow: rgba(74, 31, 87, 0.18);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top left, #ffe6f7 0%, #ffd7f3 22%, #c794e0 60%, #8d52b9 100%);
+  color: var(--deep);
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(255,255,255,.35), transparent 24%),
+              radial-gradient(circle at 20% 80%, rgba(255,255,255,.25), transparent 18%);
+  pointer-events: none;
+}
+.page-wrap {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+.hero {
+  padding: 32px 24px 40px;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255,255,255,.75);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #8d52b9;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 24px rgba(141, 82, 185, 0.12);
+}
+h1 {
+  margin: 20px 0 10px;
+  font-size: clamp(2.6rem, 4vw, 4.6rem);
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+}
+h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  color: #6d3d7d;
+}
+.message-card {
+  margin: 24px auto 0;
+  padding: 26px 28px;
+  max-width: 860px;
+  border-radius: 28px;
+  border: 1px solid rgba(255,255,255,.8);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 238, 249, 0.95));
+  box-shadow: 0 16px 36px rgba(0,0,0,0.09);
+}
+.message-card p {
+  margin: 0 0 18px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+.message-card b {
+  color: #7a368f;
+}
+.gallery {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin: 30px auto 2rem;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, max-height 0.6s ease, transform 0.6s ease;
+}
+.gallery.visible {
+  opacity: 1;
+  max-height: 5000px;
+  transform: translateY(0);
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 24px;
+  border: 4px solid rgba(255,255,255,.7);
+  transition: transform 450ms ease, filter 450ms ease, box-shadow 450ms ease, opacity 0.45s ease;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  transform: translateY(20px);
+}
+.gallery.visible img {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gallery img:hover {
+  transform: translateY(-8px) scale(1.02);
+  filter: saturate(1.08);
+}
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  align-items: center;
+}
+button {
+  background: linear-gradient(135deg, #f97cbc, #ffb4c6);
+  border: none;
+  border-radius: 999px;
+  color: white;
+  padding: 16px 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 20px 40px rgba(255, 152, 181, 0.3);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 28px 50px rgba(255, 152, 181, 0.35);
+}
+#msg {
+  min-height: 48px;
+  font-size: 1.15rem;
+  color: #5f2f69;
+  margin-top: 16px;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+#msg.visible {
+  opacity: 1;
+}
+.sparkle {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.8);
+  animation: floatSparkle 2.8s ease-out forwards;
+}
+@keyframes floatSparkle {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 120vh) scale(1.2); }
+}
+@media (max-width: 640px) {
+  .page-wrap {
+    padding: 20px 16px 40px;
+  }
+  .hero {
+    padding: 24px 18px 30px;
+  }
+  h1 {
+    font-size: 2.8rem;
+  }
+  h2 {
+    font-size: 1.2rem;
+  }
+  .message-card {
+    padding: 22px 20px;
+  }
+  .gallery {
+    gap: 14px;
+  }
+  .gallery img {
+    border-width: 3px;
+  }
+  button {
+    width: 100%;
+    padding: 16px 20px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <section class="hero">
+    <div class="badge">✨ Cute Birthday Surprise ✨</div>
+    <h1>Happy Birthday, My Fighter Plane</h1>
+    <h2>Dear Niharika — you make every moment sparkle!</h2>
+    <div class="message-card">
+      <p>Each photo is a little memory wrapped in a big smile. Your laugh, your style, and your sweet energy make everything feel brighter.</p>
+      <p><strong>Wishing you a day as magical as you are — filled with love, laughter, and dreamy moments.</strong></p>
+      <p><strong>Happy Birthday! 🎂</strong><br>— Faizal</p>
+    </div>
+  </section>
+
+  <div class="gallery">
+    <img src="Photos/WhatsApp%20Image%202026-07-17%20at%2011.54.33%20AM.jpeg" alt="Birthday photo 1">
+    <img src="Photos/WhatsApp%20Image%202026-07-17%20at%2011.54.35%20AM%20(1).jpeg" alt="Birthday photo 2">
+    <img src="Photos/WhatsApp%20Image%202026-07-17%20at%2011.54.35%20AM.jpeg" alt="Birthday photo 3">
+    <img src="Photos/WhatsApp%20Image%202026-07-17%20at%2011.54.36%20AM%20(1).jpeg" alt="Birthday photo 4">
+    <img src="Photos/WhatsApp%20Image%202026-07-17%20at%2011.54.36%20AM.jpeg" alt="Birthday photo 5">
+    <img src="Photos/WhatsApp%20Image%202026-07-17%20at%2011.54.37%20AM%20(1).jpeg" alt="Birthday photo 6">
+    <img src="Photos/WhatsApp%20Image%202026-07-17%20at%2011.54.37%20AM%20(2).jpeg" alt="Birthday photo 7">
+    <img src="Photos/WhatsApp%20Image%202026-07-17%20at%2011.54.37%20AM.jpeg" alt="Birthday photo 8">
+    <img src="Photos/WhatsApp%20Image%202026-07-17%20at%2011.54.38%20AM%20(1).jpeg" alt="Birthday photo 9">
+    <img src="Photos/WhatsApp%20Image%202026-07-17%20at%2011.54.38%20AM%20(2).jpeg" alt="Birthday photo 10">
+  </div>
+
+  <div class="action-row">
+    <button id="surpriseButton">🎁 Open Your Surprise</button>
+    <div id="msg">💖 You are loved more than words can ever express. Happy Birthday, Niharika! ✈️❤️</div>
+  </div>
+</div>
+<script>
+const button = document.getElementById('surpriseButton');
+const msg = document.getElementById('msg');
+const sparkleIcons = ['✨', '💖', '🌸', '🎈', '🌟', '💫'];
+const galleryImages = document.querySelectorAll('.gallery img');
+
+window.addEventListener('load', () => {
+  galleryImages.forEach((img, index) => {
+    img.style.animationDelay = `${0.1 + index * 0.08}s`;
+  });
+});
+
+button.addEventListener('click', () => {
+  msg.classList.add('visible');
+  msg.textContent = 'You are loved more than words can ever express. Happy Birthday, Niharika! ✈️❤️';
+  document.querySelector('.gallery').classList.add('visible');
+
+  for (let i = 0; i < 18; i++) createSparkle();
+  for (let i = 0; i < 14; i++) createConfetti();
+});
+
+function createSparkle() {
+  const sparkle = document.createElement('div');
+  sparkle.className = 'sparkle';
+  sparkle.textContent = sparkleIcons[Math.floor(Math.random() * sparkleIcons.length)];
+  sparkle.style.left = `${Math.random() * 100}vw`;
+  sparkle.style.top = `${Math.random() * 20 + 10}vh`;
+  sparkle.style.fontSize = `${14 + Math.random() * 18}px`;
+  sparkle.style.color = ['#ff6fb3', '#ffd7ea', '#b077dd', '#ff9ac8', '#ffe28a'][Math.floor(Math.random() * 5)];
+  sparkle.style.animationDuration = `${2 + Math.random() * 1.2}s`;
+  document.body.appendChild(sparkle);
+  sparkle.addEventListener('animationend', () => sparkle.remove());
+}
+
+function createConfetti() {
+  const confetti = document.createElement('div');
+  confetti.className = 'sparkle confetti';
+  confetti.style.left = `${Math.random() * 100}vw`;
+  confetti.style.top = `${Math.random() * 20 + 10}vh`;
+  confetti.style.backgroundColor = ['#ff6fb3', '#ffd7ea', '#b077dd', '#f9db8b', '#ff92c2'][Math.floor(Math.random() * 5)];
+  confetti.style.animationDelay = `${Math.random() * 0.2}s`;
+  confetti.style.transform = `translate(-50%, -50%) rotate(${Math.random() * 40 - 20}deg)`;
+  document.body.appendChild(confetti);
+  confetti.addEventListener('animationend', () => confetti.remove());
+}
+</script>
+</body>
+</html>
